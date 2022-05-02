@@ -1,0 +1,2 @@
+OCA VR is a Virtual Reality experiment of Observatoire de la Côte d'Azur, in the context of the ANR MASSIF.
+We plan to use it to showcase astrophysics models of stars, their interiors and their environments.
