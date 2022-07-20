@@ -24,6 +24,7 @@ The `List<HUDElementDescriptor> HUDElementDescriptors` List is of special intere
 ```C#
 public class AwesomeStar : OcaInteractable
 {
+ // Fields we want to expose 
  String name;
  float brighness;
  float radious;
