@@ -46,4 +46,4 @@ public class AwesomeStar : OcaInteractable
  }
 }
 ```
-
+Todo: Describe how to add new ElementBlueprint
