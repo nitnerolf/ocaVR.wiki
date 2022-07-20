@@ -6,3 +6,43 @@ Hence, this system will dynamically generate a HUD panel next to the controller 
 The HUD panel will be filled from basic UI elements for which there are premade assets called _Prefabs_ under `Resources/HUD`.
 
 ## Implementation Details
+Under the `Scripts/` folder you will find:
+* `OcaInteractable.cs`
+* `OcaControllerHUD.cs`
+* `ElementBlueprint.cs`
+* `GuiElementDescriptor.cs`
+
+Oca* prefixed scripts derive from `MonoBehaviour`, meaning they are meant to be attached to GameObjects.
+However the `OcaInteractable` script is special and is not meant to be attached to a GameObject, but rather derived from in your own script instead of deriving from `MonoBehaviour` (take a look at `FastRotator.cs` as an example).
+This class acts as a wrapper around the `MonoBehaviour` to provide provide critical elements for the system to work.
+It exposes a `HUDElementDescriptor` List and a reference to the `OcaControllerHUD` from the controller that will be holding the GameObject.
+
+The `List<HUDElementDescriptor> HUDElementDescriptors` List is of special interest here, since this is the list that must the populated with the parameters to be exposed.
+
+## Example
+
+```C#
+public class AwesomeStar : OcaInteractable
+{
+ String name;
+ float brighness;
+ float radious;
+ float a;
+ bool myToggle;
+ ...
+
+ void Start()
+ {
+  ...
+  
+  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Label, "name"));
+  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "brightness", "Brightness"));
+  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "radius", "Radius"));
+  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "a", "Some Parameter"));
+  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "myToggle", "Some Toggle"));
+
+
+ }
+}
+```
+
