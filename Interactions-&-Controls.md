@@ -14,7 +14,7 @@ The former handles UI interactions and the latter deals with physical interactio
 
 ## Making a GameObject interactable
 
-The OcaRayInteractor script will pickup any GameObject that has the *Interactable* tag attached to it.
+The **OcaRayInteractor** script will pickup any GameObject that has the *Interactable* tag attached to it.
 
 ![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/Screenshot%202022-07-20%20132542.png)
 
