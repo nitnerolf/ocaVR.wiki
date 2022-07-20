@@ -18,5 +18,5 @@ The OcaRayInteractor script will pickup any GameObject that has the *Interactabl
 
 ![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/Screenshot%202022-07-20%20132542.png)
 
-See [**Controller HUD**](LINK) if you need your GameObject to expose in-game editable parameters.
+See [**Controller HUD**](https://github.com/nitnerolf/ocaVR/wiki/Controller-HUD) if you need your GameObject to expose in-game editable parameters.
 
