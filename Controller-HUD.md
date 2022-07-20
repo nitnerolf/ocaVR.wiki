@@ -27,7 +27,7 @@ public class AwesomeStar : OcaInteractable
  // Fields we want to expose 
  String name;
  float brighness;
- float radious;
+ float radius;
  float a;
  bool myToggle;
  ...
