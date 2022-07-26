@@ -24,12 +24,12 @@ The `List<HUDElementDescriptor> HUDElementDescriptors` List is of special intere
 ```C#
 public class AwesomeStar : OcaInteractable
 {
- // Fields we want to expose 
- String name;
- float brighness;
- float radius;
- float a;
- bool myToggle;
+ // Public fields we want to expose
+ public String name;
+ [Range(.1f, 3f)] public float brighness;
+ public float radius;
+ public float a;
+ public bool myToggle;
  ...
 
  void Start()
