@@ -56,11 +56,22 @@ Hence, each element 'can' implement initialization and update functions to be us
 
 ## Adding new Element Blueprints
 
-First make sure you create a prefab for your new element under `Resources/HUD`.[image]
+- First make sure you create a prefab for your new element under `Resources/HUD`.[image]
 
-Inside OcaControllerHUD load your prefab new prefab as shown here: [image]
+![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/HUD_folder.png)
 
-Then add an enum type to ElementType inside the HUDElement.cs script.
+- Inside OcaControllerHUD load your new prefab as shown
 
-Lastly, make a new entry in elementBlueprints list as shown in the screenshot.
-If your element has values, provide an initialization function. If your element has values than the user can interact with then also provide an update function. Otherwise set to `null`
+![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/controllerHUD_loading_prefab.png)
+
+- Then add an enum type to ElementType inside the HUDElement.cs script.
+
+![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/HUDElement_element_type.png)
+
+- Lastly, make a new entry in elementBlueprints list as shown in the screenshot.
+
+![](https://github.com/nitnerolf/ocaVR/blob/dev_adlan/DocumentationAssets/elementBlueprints_list.png)
+
+If your element has values, provide an initialization function. If your element has values than the user can interact with then also provide an update function. Otherwise set to `null`.
+
+Now you can use that element like in the example of the section above.
