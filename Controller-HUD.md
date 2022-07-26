@@ -15,9 +15,9 @@ Under the `Scripts/HUD` folder you will find:
 Oca* prefixed scripts derive from `MonoBehaviour`, meaning they are meant to be attached to GameObjects.
 However the `OcaInteractable` script is special and is not meant to be attached to a GameObject, but rather derived from in your own script instead of deriving from `MonoBehaviour` (take a look at `FastRotator.cs` as an example).
 This class acts as a wrapper around the `MonoBehaviour` to provide provide critical elements for the system to work.
-It exposes a `HUDElementDescriptor` List and a reference to the `OcaControllerHUD` from the controller that will be holding the GameObject.
+It exposes a `HUDElements` List and a reference to the `OcaControllerHUD` from the controller that will be holding the GameObject.
 
-The `List<HUDElementDescriptor> HUDElementDescriptors` List is of special interest here, since this is the list that must the populated with the parameters to be exposed.
+The `List<HUDElement> HUDElements` List is of special interest here, since this is the list that must the populated with the parameters to be exposed.
 
 ## Example
 
@@ -36,14 +36,21 @@ public class AwesomeStar : OcaInteractable
  {
   ...
   
-  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Label, "name"));
-  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "brightness", "Brightness"));
-  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "radius", "Radius"));
-  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "a", "Some Parameter"));
-  this.HUDElementDescriptors.Add(new HUDElementDescriptor(ElementType.Slider, "myToggle", "Some Toggle"));
+  this.HUDElements.Add(new HUDElement(ElementType.Label, "name"));
+  this.HUDElements.Add(new HUDElement(ElementType.Slider, "brightness", "Brightness"));
+  this.HUDElements.Add(new HUDElement(ElementType.Slider, "radius", "Radius"));
+  this.HUDElements.Add(new HUDElement(ElementType.Slider, "a", "Some Parameter"));
+  this.HUDElements.Add(new HUDElement(ElementType.Slider, "myToggle", "Some Toggle"));
 
 
  }
 }
 ```
-Todo: Describe how to add new ElementBlueprint
+## HUD element blueprints
+
+Each HUD element has a name, a prefab and can have an initialization and update functions.
+The purpose of this class is to act as a data container for HUD elements that can be instantiated from this class, hence the 'Blueprint' name.
+Each HUD element must be initialized with values if there are any, and for those that are interactable like Sliders and Toggles, an update function must be provided.
+
+Hence, each element 'can' implement initialization and update functions to be used by the ControllerHUD system.
+
