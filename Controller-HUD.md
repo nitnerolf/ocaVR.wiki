@@ -6,7 +6,7 @@ Hence, this system will dynamically generate a HUD panel next to the controller 
 The HUD panel will be filled from basic UI elements for which there are premade assets called _Prefabs_ under `Resources/HUD`.
 
 ## Implementation Details
-Under the `Scripts/` folder you will find:
+Under the `Scripts/HUD` folder you will find:
 * `OcaInteractable.cs`
 * `OcaControllerHUD.cs`
 * `ElementBlueprint.cs`
