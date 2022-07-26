@@ -46,7 +46,7 @@ public class AwesomeStar : OcaInteractable
  }
 }
 ```
-## HUD element blueprints
+## Element Blueprints
 
 Each HUD element has a name, a prefab and can have an initialization and update functions.
 The purpose of this class is to act as a data container for HUD elements that can be instantiated from this class, hence the 'Blueprint' name.
@@ -54,3 +54,13 @@ Each HUD element must be initialized with values if there are any, and for those
 
 Hence, each element 'can' implement initialization and update functions to be used by the ControllerHUD system.
 
+## Adding new Element Blueprints
+
+First make sure you create a prefab for your new element under `Resources/HUD`.[image]
+
+Inside OcaControllerHUD load your prefab new prefab as shown here: [image]
+
+Then add an enum type to ElementType inside the HUDElement.cs script.
+
+Lastly, make a new entry in elementBlueprints list as shown in the screenshot.
+If your element has values, provide an initialization function. If your element has values than the user can interact with then also provide an update function. Otherwise set to `null`
